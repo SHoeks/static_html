@@ -300,8 +300,8 @@ for (webloc in weblocs) {
       
       counter = counter,
       name = name,
-      
       url = url,
+      color = "grey",
       
       image = if (!is.null(image)) {
         gsub("\\\\", "/", image)
@@ -483,12 +483,29 @@ h1 {
     padding: 15px;
     font-size: 15px;
     font-weight: bold;
+    height: 100%;
 }
 
 #count {
     margin-bottom: 15px;
     color: #777;
     font-size: 14px;
+}
+
+.grey {
+    background-color: #99999940;
+}
+
+.red {
+    background-color: #FF000040;
+}
+
+.orange {
+    background-color: #FFA50040;
+}
+
+.green {
+    background-color: #00B05040;
 }
 
 </style>
@@ -566,7 +583,7 @@ function renderBookmarks(items) {
 
         const title = document.createElement("div");
 
-        title.className = "title";
+        title.className = "title " + item.color;
         title.textContent = counter + " - " + item.name;
 
         card.appendChild(title);
