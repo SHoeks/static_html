@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Car Bookmarks</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 30px;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+.controls {
+    margin-bottom: 25px;
+}
+
+#search {
+    padding: 12px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #222;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.15s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.placeholder {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ddd;
+    color: #777;
+}
+
+.title {
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    height: 100%;
+}
+
+#count {
+    margin-bottom: 15px;
+    color: #777;
+    font-size: 14px;
+}
+
+.grey {
+    background-color: #99999940;
+}
+
+.red {
+    background-color: #FF000040;
+}
+
+.orange {
+    background-color: #FFA50040;
+}
+
+.green {
+    background-color: #00B05040;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Car Bookmarks</h1>
+
+<div class="controls">
+    <input
+        type="search"
+        id="search"
+        placeholder="Search bookmarks..."
+        aria-label="Search bookmarks"
+        style="display: none;"
+    >
+</div>
+
+<div id="count"></div>
+
+<div class="grid" id="bookmark-grid"></div>
+
+<script src="bookmarks.js"></script>
+
+<script>
+
+// --------------------------------------------------
+// Render bookmarks dynamically
+// --------------------------------------------------
+
+const grid = document.getElementById("bookmark-grid");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+
+function renderBookmarks(items) {
+
+    grid.replaceChildren();
+
+    count.textContent = `${items.length} bookmarks`;
+
+    var counter = 0;
+    for (const item of items) {
+    
+        counter++;
+
+        const card = document.createElement("a");
+
+        card.className = "card";
+        card.href = item.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        if (item.image) {
+
+            const img = document.createElement("img");
+
+            img.src = item.image;
+            img.loading = "lazy";
+            img.alt = item.name;
+
+            card.appendChild(img);
+
+        } else {
+
+            const placeholder = document.createElement("div");
+
+            placeholder.className = "placeholder";
+            placeholder.textContent = "No image";
+
+            card.appendChild(placeholder);
+
+        }
+
+        const title = document.createElement("div");
+
+        title.className = "title " + item.color;
+        title.textContent = counter + " - " + item.name;
+
+        card.appendChild(title);
+
+        grid.appendChild(card);
+
+    }
+
+}
+
+
+// --------------------------------------------------
+// Search
+// --------------------------------------------------
+
+search.addEventListener("input", () => {
+
+    const query = search.value.toLowerCase();
+
+    const filtered = bookmarks.filter(item =>
+
+        item.name.toLowerCase().includes(query) ||
+        item.url.toLowerCase().includes(query)
+
+    );
+
+    renderBookmarks(filtered);
+
+});
+
+
+// Initial rendering
+renderBookmarks(bookmarks);
+
+</script>
+
+
+
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;">
+
+  <a href="https://www.kentekencheck.nl/mini/PL-308-K" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">PL-308-K ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/L-413-HL" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">L-413-HL ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/JRL-21-B" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">JRL-21-B ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/KKR-75-B" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">KKR-75-B ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/SJ-266-J" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">SJ-266-J ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/KPJ-19-K" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">KPJ-19-K ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/HJ-134-J" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">HJ-134-J ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/TL-276-X" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">TL-276-X ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/TX-642-J" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">TX-642-J ↗</a>
+
+  <a href="https://www.kentekencheck.nl/mini/H-371-VZ" target="_blank" style="display:inline-block;padding:9px 15px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;font:600 13px Arial,sans-serif;">H-371-VZ ↗</a>
+
+</div>
+
+
+
+</body>
+</html>
+
